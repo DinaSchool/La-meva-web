@@ -1,11 +1,259 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Dina - Mi Página Web</title>
+    <style>
+        :root {
+            --primary-brown: #8B7355;
+            --dark-brown: #3a2a1f;
+            --medium-brown: #5a4030;
+            --light-brown: #A67C52;
+            --background: burlywood;
+            --card-bg: #FFF8F0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--background);
+            font-family: 'Segoe UI', cursive, 'Brush Script MT', sans-serif;
+            line-height: 1.6;
+            color: #3a2a1f;
+            min-height: 100vh;
+        }
+
+        .page-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Header con estilo especial */
+        .main-header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 40px 30px;
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(139, 115, 85, 0.15);
+            border: 2px dashed var(--light-brown);
+        }
+
+        h1 {
+            font-size: 42px;
+            color: #3a2a1f;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .wave-emoji {
+            display: inline-block;
+            animation: wave 2s infinite;
+            transform-origin: 70% 70%;
+        }
+
+        @keyframes wave {
+            0% { transform: rotate(0deg); }
+            10% { transform: rotate(14deg); }
+            20% { transform: rotate(-8deg); }
+            30% { transform: rotate(14deg); }
+            40% { transform: rotate(-4deg); }
+            50% { transform: rotate(10deg); }
+            60% { transform: rotate(0deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        h2 {
+            font-size: 32px;
+            color: #4a3527;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+
+        .happy-emoji {
+            color: var(--light-brown);
+            margin-left: 10px;
+        }
+
+        /* Contenido principal */
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .favorites-box {
+            flex: 1;
+            min-width: 300px;
+            background-color: var(--card-bg);
+            padding: 40px 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(139, 115, 85, 0.15);
+            border-left: 8px solid var(--light-brown);
+        }
+
+        h3 {
+            font-size: 28px;
+            color: #5a4030;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px dotted var(--light-brown);
+        }
+
+        .favorites-list {
+            margin-left: 25px;
+        }
+
+        .favorites-list li {
+            margin: 20px 0;
+            font-size: 20px;
+            line-height: 1.6;
+            padding-left: 15px;
+            position: relative;
+        }
+
+        .favorites-list li:before {
+            content: "ඞ";
+            position: absolute;
+            left: -30px;
+            top: 2px;
+        }
+
+        .chocolate {
+            color: #4A2C2A;
+            font-weight: bold;
+        }
+
+        .cat-name {
+            color: #D2691E;
+            font-weight: bold;
+        }
+
+        .fat-cat {
+            font-size: 22px;
+            vertical-align: middle;
+        }
+
+        /* Sección de imagen */
+        .image-section {
+            text-align: center;
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(139, 115, 85, 0.15);
+            margin-bottom: 50px;
+        }
+
+        .featured-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            border: 8px solid white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .featured-image:hover {
+            transform: scale(1.02);
+        }
+
+        /* Footer */
+        .page-footer {
+            text-align: center;
+            padding: 30px;
+            color: #5a4030;
+            font-size: 18px;
+            border-top: 2px dashed var(--light-brown);
+            margin-top: 30px;
+        }
+
+        .signature {
+            font-family: cursive;
+            font-size: 22px;
+            margin-top: 15px;
+            color: #4a3527;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-container {
+                padding: 20px 15px;
+            }
+            
+            h1 {
+                font-size: 32px;
+            }
+            
+            h2 {
+                font-size: 26px;
+            }
+            
+            h3 {
+                font-size: 24px;
+            }
+            
+            .favorites-list li {
+                font-size: 18px;
+            }
+            
+            .main-header, .favorites-box, .image-section {
+                padding: 25px 20px;
+            }
+        }
+    </style>
 </head>
 <body>
-    <P> Oh hellow i'm me, Dina >:333 </P>
+    <div class="page-container">
+        <header class="main-header">
+            <h1>Hellow, i'm Dina and this is my web page text <span class="wave-emoji">(/≧▽≦)/</span></h1>
+            <h2>Oh hellow i'm me, again, this is a text test <span class="happy-emoji">^_^</span></h2>
+        </header>
+
+        <div class="main-content">
+            <section class="favorites-box">
+                <h3>Look, this is my favorite things i love in my life</h3>
+                
+                <ol class="favorites-list">
+                    <li>I loooooooooooooooooove <span class="chocolate">dark chocolate</span>, the white chocolate is not considerate like chocolate <span style="font-size: 20px;">>:v</span></li>
+                    <li>I loooooooooooooooooove my cat, his name is <span class="cat-name">Caramelo</span> and is a little fat cat <span class="fat-cat">x:333</span></li>
+                    <li>I loooooooooooooooooove my friends, is like my family <span style="color: #E74C3C; font-size: 22px;">♥</span></li>
+                </ol>
+            </section>
+
+            <section class="image-section">
+                <img src="https://i.ytimg.com/vi/2OgbZ0vw8mU/oardefault.jpg?sqp=-oaymwEkCJUDENAFSFqQAgHyq4qpAxMIARUAAAAAJQAAyEI9AICiQ3gB&rs=AOn4CLCPc2aBQc5QzSg3WkI_wI3clJYLCw1" alt="Imagen favorita de Dina" class="featured-image" width="500" height="500">
+                <p style="margin-top: 20px; font-size: 18px; color: #5a4030;"> My fat cat :333</p>
+            </section>
+        </div>
+
+        <footer class="page-footer">
+            <p>Gracias por visitar mi página web</p>
+            <p class="signature">Made for Dina Ch²</p>
+            <p style="margin-top: 15px; font-size: 16px;">© 2023 - If u look this,what a ur doing??? bech?</p>
+        </footer>
+    </div>
+
+    <script>
+        // Pequeña animación para los emojis
+        document.addEventListener('DOMContentLoaded', function() {
+            const emojis = document.querySelectorAll('.fat-cat');
+            emojis.forEach(emoji => {
+                emoji.style.display = 'inline-block';
+                setInterval(() => {
+                    emoji.style.transform = 'scale(1.1)';
+                    setTimeout(() => {
+                        emoji.style.transform = 'scale(1)';
+                    }, 200);
+                }, 3000);
+            });
+        });
+    </script>
 </body>
 </html>
